@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8fc">
+  <title>Language Translation Tool</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="wordmark" href="/" aria-label="Language Translation Tool home">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span>Lingua <span class="wordmark-muted">/ translate</span></span>
+      </a>
+      <span class="service-note"><span class="status-dot" aria-hidden="true"></span> Powered by LibreTranslate</span>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">WORDS, WITHOUT BORDERS</p>
+      <h1 id="page-title">Language Translation Tool</h1>
+      <p class="intro-copy">A little help finding the right words, wherever they take you.</p>
+    </section>
+
+    <section class="translator" aria-label="Text translator">
+      <div class="language-bar">
+        <label class="language-field">
+          <span class="field-label">Translate from</span>
+          <select id="source-language" aria-label="Source language">
+            {% for code, name in languages.items() %}
+            <option value="{{ code }}" {% if code == 'en' %}selected{% endif %}>{{ name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <button class="swap-button" id="swap-button" type="button" aria-label="Swap source and target languages" title="Swap languages">
+          <span aria-hidden="true">&#x21C4;</span>
+        </button>
+        <label class="language-field">
+          <span class="field-label">Translate to</span>
+          <select id="target-language" aria-label="Target language">
+            {% for code, name in languages.items() %}
+            <option value="{{ code }}" {% if code == 'es' %}selected{% endif %}>{{ name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+      </div>
+
+      <div class="editor-grid">
+
+        <!-- ── Source panel ─────────────────────────────── -->
+        <section class="editor-panel" aria-labelledby="source-heading">
+          <div class="panel-heading">
+            <h2 id="source-heading">Your text</h2>
+            <span class="panel-language" id="source-language-name">English</span>
+          </div>
+          <textarea id="source-text" maxlength="5000"
+            placeholder="Type or paste something to translate…"
+            aria-label="Text to translate"></textarea>
+          <div class="panel-footer">
+            <span id="character-count">0 / 5000</span>
+            <div class="footer-actions">
+              <!-- Text-to-speech: source -->
+              <button class="icon-button" id="speak-source-button" type="button"
+                title="Listen to source text" disabled aria-label="Listen to source text">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                </svg>
+              </button>
+              <button class="text-button" id="clear-button" type="button"
+                title="Clear both text areas">Clear</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── Translation output panel ─────────────────── -->
+        <section class="editor-panel output-panel" aria-labelledby="result-heading">
+          <div class="panel-heading">
+            <h2 id="result-heading">Translation</h2>
+            <span class="panel-language" id="target-language-name">Spanish</span>
+          </div>
+          <textarea id="translated-text"
+            placeholder="Your translation will appear here"
+            aria-label="Translated text" readonly></textarea>
+          <div class="panel-footer output-footer">
+            <span id="translation-status" role="status" aria-live="polite">Ready when you are</span>
+            <div class="footer-actions">
+              <!-- Text-to-speech: translation -->
+              <button class="icon-button" id="speak-translation-button" type="button"
+                title="Listen to translation" disabled aria-label="Listen to translation">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                </svg>
+              </button>
+              <!-- Copy button -->
+              <button class="text-button copy-button" id="copy-button" type="button"
+                title="Copy translated text" disabled>Copy</button>
+            </div>
+          </div>
+        </section>
+
+      </div><!-- /.editor-grid -->
+
+      <div class="action-row">
+        <p class="error-message" id="error-message" role="alert" aria-live="assertive"></p>
+        <button class="translate-button" id="translate-button" type="button">
+          <span class="button-label">Translate</span>
+          <span class="button-arrow" aria-hidden="true">&#x2192;</span>
+        </button>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <span>Clear words. Closer connections.</span>
+      <span>Translations are processed by your configured LibreTranslate server.</span>
+    </footer>
+  </main>
+</body>
+</html>
